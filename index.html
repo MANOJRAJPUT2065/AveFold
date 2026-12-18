@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en" data-theme-storage-key="profilespace-theme">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="Explore a professional profile, technical skills, working hours, and contact options." />
+    <script>
+      (() => {
+        const root = document.documentElement;
+        let preference = 'system';
+        try {
+          const saved = localStorage.getItem(root.dataset.themeStorageKey);
+          if (saved === 'light' || saved === 'dark') preference = saved;
+        } catch {}
+        let systemTheme = 'light';
+        try {
+          if (window.matchMedia('(prefers-color-scheme: dark)').matches) systemTheme = 'dark';
+        } catch {}
+        root.dataset.themePreference = preference;
+        root.dataset.theme = preference === 'system' ? systemTheme : preference;
+      })();
+    </script>
+    <link rel="stylesheet" href="/src/styles/index.css" />
+    <title>ProfileSpace | Professional Profile</title>
+  </head>
+  <body>
+    <noscript>
+      <div class="no-script">
+        <h1>JavaScript is needed</h1>
+        <p>Enable JavaScript in your browser to view the profile dashboard.</p>
+      </div>
+    </noscript>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
